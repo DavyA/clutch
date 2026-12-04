@@ -1,0 +1,20 @@
+[package]
+name = "clutch-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+description = "Clutch settings window (Tauri)"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde_json = "1"
+
+[features]
+# Serve the embedded ui/ folder (no dev server).
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

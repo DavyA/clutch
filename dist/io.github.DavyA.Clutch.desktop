@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Clutch
+Comment=Configure wireless mice and keyboards
+Keywords=mouse;keyboard;gestures;hid++;mx;
+Exec=@BINDIR@/clutch-ui
+Icon=clutch
+Categories=Settings;HardwareSettings;
+StartupWMClass=clutch-ui

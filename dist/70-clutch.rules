@@ -1,0 +1,20 @@
+# Clutch: give the logged-in user access to HID++ interfaces (vendor 046d) and uinput.
+# Must sort before 73-seat-late.rules, which turns "uaccess" into ACLs.
+
+# USB receivers (Bolt, Unifying, Lightspeed): only the HID++ interface, 02. The
+# other interfaces carry raw keystrokes and stay root-only. Devices paired to a
+# Unifying receiver also get child nodes from the kernel's dj driver: those are left out
+# (their parent HID device is the paired device, not the receiver).
+SUBSYSTEM=="hidraw", ATTRS{bInterfaceNumber}=="02", IMPORT{parent}="HID_ID"
+SUBSYSTEM=="hidraw", ATTRS{bInterfaceNumber}=="02", ENV{HID_ID}=="0003:0000046D:0000C5*", TAG+="uaccess"
+
+# Bluetooth devices expose a single HID node (keystrokes included), as with any
+# HID++ tool on Linux: unavoidable to configure them.
+SUBSYSTEM=="hidraw", KERNELS=="0005:046D:*", TAG+="uaccess"
+# BlueZ sometimes registers BLE devices with vendor 0000 (e.g. MX Anywhere 2):
+# fall back to the device name.
+SUBSYSTEM=="hidraw", KERNELS=="0005:0000:0000.*", IMPORT{parent}="HID_NAME"
+SUBSYSTEM=="hidraw", KERNELS=="0005:0000:0000.*", ENV{HID_NAME}=="MX *|ERGO *|Signature *|Lift*|Pebble*", TAG+="uaccess"
+
+# Virtual keyboard/mouse/touchpad for remapped buttons and gestures.
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"

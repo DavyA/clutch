@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.DavyA.Clutch</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Clutch</name>
+  <summary>Configure wireless mice and keyboards</summary>
+  <developer id="io.github.davya">
+    <name>DavyA</name>
+  </developer>
+  <description>
+    <p>
+      Clutch configures HID++ mice and keyboards (MX Master, MX Anywhere, MX Keys and more)
+      over Bolt and Unifying receivers, Bluetooth and USB.
+    </p>
+    <ul>
+      <li>Smooth swipe: workspaces and the overview follow the mouse, like a trackpad</li>
+      <li>Gestures and button remapping, with per-app profiles</li>
+      <li>DPI, SmartShift, scroll wheel and thumb wheel settings</li>
+      <li>Keyboard backlight and Fn keys, Easy-Switch between computers</li>
+      <li>Battery levels, pairing and removing devices</li>
+    </ul>
+    <p>
+      A small background service keeps the settings applied after sleep and reconnects.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.DavyA.Clutch.desktop</launchable>
+  <url type="homepage">https://github.com/DavyA/clutch</url>
+  <url type="bugtracker">https://github.com/DavyA/clutch/issues</url>
+  <url type="vcs-browser">https://github.com/DavyA/clutch</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Gestures and smooth swipe</caption>
+      <image>https://raw.githubusercontent.com/DavyA/clutch/main/docs/buttons.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Pointer and scroll settings</caption>
+      <image>https://raw.githubusercontent.com/DavyA/clutch/main/docs/pointer.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Adding a device</caption>
+      <image>https://raw.githubusercontent.com/DavyA/clutch/main/docs/add-device.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <categories>
+    <category>Settings</category>
+    <category>HardwareSettings</category>
+  </categories>
+  <keywords>
+    <keyword>mouse</keyword>
+    <keyword>keyboard</keyword>
+    <keyword>gestures</keyword>
+  </keywords>
+  <releases>
+    <release version="0.1.0" date="2026-12-04">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

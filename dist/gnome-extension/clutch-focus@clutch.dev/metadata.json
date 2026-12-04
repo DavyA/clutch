@@ -1,0 +1,6 @@
+{
+  "uuid": "clutch-focus@clutch.dev",
+  "name": "Clutch focus reporter",
+  "description": "Tells the Clutch daemon which application is focused, for per-app button profiles.",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"]
+}

@@ -1,0 +1,26 @@
+name: Device report
+description: Tell us how Clutch works with your device (working or not)
+labels: [device]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device and connection
+      placeholder: MX Keys over Bluetooth
+    validations: { required: true }
+  - type: dropdown
+    id: status
+    attributes:
+      label: Does it work?
+      options: [Everything works, Partly, Not detected]
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes:
+      label: What works and what doesn't
+  - type: textarea
+    id: log
+    attributes:
+      label: Daemon log
+      description: Output of `journalctl --user -u clutchd --since "-10min"` after connecting the device
+      render: text

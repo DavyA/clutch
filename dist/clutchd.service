@@ -1,0 +1,15 @@
+[Unit]
+Description=Clutch - HID++ mouse and keyboard daemon
+# Inside the graphical session so "Run command" actions see WAYLAND_DISPLAY etc.
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=@BINDIR@/clutchd
+Restart=on-failure
+RestartSec=2
+# Apps started by "Run command" buttons must survive a daemon restart.
+KillMode=process
+
+[Install]
+WantedBy=graphical-session.target

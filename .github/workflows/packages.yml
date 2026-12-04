@@ -1,0 +1,80 @@
+name: Packages
+# Builds and test-installs the .deb, .rpm and Arch package. On a v* tag the
+# .deb and .rpm are attached to a GitHub release.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deb:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libsoup-3.0-dev dpkg-dev
+      - run: cargo build --release --locked -p clutchd -p clutch-ui
+      - run: packaging/build-deb.sh
+      - name: Install test
+        run: |
+          sudo apt-get install -y ./clutch-hid_*.deb
+          dpkg -L clutch-hid
+          test -x /usr/bin/clutchd && test -f /usr/lib/udev/rules.d/70-clutch.rules
+      - uses: actions/upload-artifact@v4
+        with: { name: deb, path: '*.deb' }
+
+  rpm:
+    runs-on: ubuntu-latest
+    container: fedora:latest
+    steps:
+      - run: dnf install -y git rpm-build systemd-rpm-macros gcc cargo rust 'pkgconfig(webkit2gtk-4.1)' 'pkgconfig(libsoup-3.0)'
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          git config --global --add safe.directory "$PWD"
+          V=$(sed -n 's/^Version: *//p' packaging/clutch-hid.spec)
+          mkdir -p ~/rpmbuild/SOURCES
+          git archive --prefix="clutch-$V/" -o ~/rpmbuild/SOURCES/clutch-$V.tar.gz HEAD
+          rpmbuild -bb packaging/clutch-hid.spec
+          cp ~/rpmbuild/RPMS/*/*.rpm .
+      - name: Install test
+        run: |
+          dnf install -y ./clutch-hid-*.rpm
+          rpm -ql clutch-hid
+      - uses: actions/upload-artifact@v4
+        with: { name: rpm, path: '*.rpm' }
+
+  arch:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - run: pacman -Syu --noconfirm --needed base-devel git cargo webkit2gtk-4.1 gtk3
+      - uses: actions/checkout@v4
+      - name: makepkg
+        run: |
+          git config --global --add safe.directory "$PWD"
+          V=$(sed -n 's/^pkgver=//p' packaging/aur/PKGBUILD)
+          # A local tarball under the source's name stands in for the tag download.
+          git archive --prefix="clutch-$V/" -o "packaging/aur/clutch-$V.tar.gz" HEAD
+          useradd -m builder && chown -R builder packaging/aur
+          su builder -c "cd packaging/aur && makepkg --noconfirm"
+          pacman -U --noconfirm packaging/aur/clutch-hid-*.pkg.tar.zst
+          pacman -Ql clutch-hid
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [deb, rpm, arch]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            *.deb
+            *.rpm
+          generate_release_notes: true

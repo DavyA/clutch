@@ -1,0 +1,37 @@
+# Maintainer: DavyA <7724359+DavyA@users.noreply.github.com>
+pkgname=clutch-hid
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Configure HID++ wireless mice and keyboards: gestures, smooth swipe, remapping, SmartShift'
+arch=('x86_64' 'aarch64')
+url='https://github.com/DavyA/clutch'
+license=('GPL-3.0-or-later')
+depends=('webkit2gtk-4.1' 'gtk3' 'hicolor-icon-theme')
+makedepends=('cargo')
+optdepends=('bluez-utils: pair Bluetooth devices'
+            'libnotify: permission and battery notifications'
+            'polkit: install the udev rule from the app')
+install=clutch-hid.install
+source=("clutch-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+sha256sums=('SKIP') # replace with updpkgsums once v$pkgver is tagged
+
+prepare() {
+  cd "clutch-$pkgver"
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "clutch-$pkgver"
+  cargo build --frozen --release -p clutchd -p clutch-ui
+}
+
+check() {
+  cd "clutch-$pkgver"
+  cargo test --frozen --release -p clutch-hidpp -p clutchd
+}
+
+package() {
+  cd "clutch-$pkgver"
+  packaging/stage.sh "$pkgdir"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -1,0 +1,27 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device and connection
+      placeholder: MX Master 3S over a Bolt receiver
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes:
+      label: Distribution, desktop and Clutch version
+      placeholder: Fedora 44, GNOME 51 Wayland, Clutch 0.1.0 (rpm)
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes:
+      label: Daemon log
+      description: Output of `journalctl --user -u clutchd --since "-10min"`
+      render: text

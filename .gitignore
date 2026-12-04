@@ -1,0 +1,5 @@
+target/
+*.exe
+# Tauri-generated schemas (rebuilt on every build)
+crates/clutch-ui/gen/
+__pycache__/

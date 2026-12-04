@@ -1,0 +1,15 @@
+Package: clutch-hid
+Version: @VERSION@
+Architecture: @ARCH@
+Maintainer: DavyA <7724359+DavyA@users.noreply.github.com>
+Installed-Size: @SIZE@
+Depends: @DEPENDS@
+Recommends: bluez, libnotify-bin, pkexec | policykit-1
+Section: utils
+Priority: optional
+Homepage: https://github.com/DavyA/clutch
+Description: Configure HID++ wireless mice and keyboards
+ Clutch configures HID++ mice and keyboards (MX Master, MX Anywhere, MX Keys
+ and more) over Bolt and Unifying receivers, Bluetooth and USB: gestures and a
+ trackpad-like smooth swipe, button remapping with per-app profiles, DPI,
+ SmartShift, wheels, keyboard backlight, Easy-Switch and pairing.

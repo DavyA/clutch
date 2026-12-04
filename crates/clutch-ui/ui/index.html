@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clutch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="window" id="win">
+    <div class="liquid" aria-hidden="true"><i></i><i></i><i></i></div>
+    <aside id="side">
+      <header class="hb" data-tauri-drag-region="deep">
+        <span class="brand"><span class="logo"></span>Clutch</span>
+      </header>
+      <nav id="devs" aria-label="Devices"></nav>
+      <button id="add" class="dev add"><span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg></span><span><b>Add device</b></span></button>
+      <div class="foot" id="status"></div>
+    </aside>
+    <section class="content">
+      <header class="hb" data-tauri-drag-region="deep">
+        <nav id="switcher" class="switcher" aria-label="Sections"></nav>
+        <div class="wctl" id="wctl">
+          <button data-w="min" aria-label="Minimize"><svg viewBox="0 0 16 16"><path d="M4 10.5h8"/></svg></button>
+          <button data-w="max" aria-label="Maximize"><svg viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.5"/></svg></button>
+          <button data-w="close" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M5 5l6 6M11 5l-6 6"/></svg></button>
+        </div>
+      </header>
+      <main id="main"></main>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

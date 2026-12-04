@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["crates/clutch-hidpp", "crates/clutchd", "crates/clutch-ui"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/DavyA/clutch"
+publish = false
+
+[profile.release]
+lto = true
+strip = true

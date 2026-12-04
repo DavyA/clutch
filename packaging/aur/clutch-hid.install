@@ -1,0 +1,4 @@
+post_install() {
+  echo "Start Clutch for your user: systemctl --user enable --now clutchd"
+  echo "Per-app profiles on GNOME: gnome-extensions enable clutch-focus@clutch.dev (after a relogin)"
+}
