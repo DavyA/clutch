@@ -4,7 +4,7 @@
 Name:           clutch-hid
 Version:        0.1.0
 Release:        1%{?dist}
-Summary:        Configure HID++ wireless mice and keyboards
+Summary:        Configure Logitech HID++ mice and keyboards
 License:        GPL-3.0-or-later
 URL:            https://github.com/DavyA/clutch
 Source0:        %{url}/archive/v%{version}/clutch-%{version}.tar.gz

@@ -4,9 +4,9 @@
 
 # Clutch
 
-**Your wireless mouse and keyboard, fully configured on Linux.**
+**Your Logitech mouse and keyboard, fully configured on Linux.**
 
-An open-source, clean-room configuration tool for HID++ mice and keyboards (MX Master, MX Anywhere, MX Keys and more), written in Rust.
+An open-source, clean-room alternative to Logitech Options+ for HID++ mice and keyboards (MX Master, MX Anywhere, MX Keys and more), written in Rust.
 Gestures, button remapping, SmartShift, DPI, thumb wheel, Easy-Switch, keyboard backlight and per-app profiles,
 with a GNOME-style settings window and a tiny background daemon.
 
@@ -182,6 +182,14 @@ Scripting, the config file format and the IPC methods are documented in [docs/re
 
 Please report security issues privately via GitHub's "Report a vulnerability".
 
+## Related projects
+
+- [Solaar](https://github.com/pwr-Solaar/Solaar): the long-standing Linux device manager for Logitech receivers and devices. Its protocol documentation helped many projects, this one included.
+- [OpenLogi](https://github.com/AprilNEA/OpenLogi): a cross-platform Options+ alternative in Rust (macOS, Linux, Windows).
+- [Piper](https://github.com/libratbag/piper) / [libratbag](https://github.com/libratbag/libratbag): configuration for gaming mice from several brands.
+
+Clutch focuses on Linux desktops: a daemon that survives sleep and reconnects, per-app profiles that work on native Wayland, and a trackpad-like smooth swipe through GNOME's own gestures.
+
 ## Contributing
 
 Bug reports and device reports are very welcome: please include your device, connection and the output of `journalctl --user -u clutchd`.
@@ -196,6 +204,6 @@ python3 tools/ui-dev-server.py          # the UI in a normal browser, talking to
 
 ## Disclaimer and license
 
-Clutch is an independent project, not affiliated with or endorsed by any hardware manufacturer. Product names are trademarks of their respective owners. Clutch is a clean-room implementation and contains no vendor code.
+Clutch is an independent project. It is not affiliated with, endorsed by or sponsored by Logitech. Logitech, Logi, MX, Options+, Bolt, Unifying and SmartShift are trademarks of Logitech and/or its affiliates, used here only to describe compatibility. Clutch is a clean-room implementation of the HID++ protocol and contains no Logitech code, images or other material.
 
 Licensed under the [GNU General Public License v3.0 or later](LICENSE).

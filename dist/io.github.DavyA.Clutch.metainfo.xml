@@ -4,13 +4,13 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <name>Clutch</name>
-  <summary>Configure wireless mice and keyboards</summary>
+  <summary>Configure Logitech mice and keyboards</summary>
   <developer id="io.github.davya">
     <name>DavyA</name>
   </developer>
   <description>
     <p>
-      Clutch configures HID++ mice and keyboards (MX Master, MX Anywhere, MX Keys and more)
+      Clutch configures Logitech HID++ mice and keyboards (MX Master, MX Anywhere, MX Keys and more)
       over Bolt and Unifying receivers, Bluetooth and USB.
     </p>
     <ul>
@@ -22,6 +22,9 @@
     </ul>
     <p>
       A small background service keeps the settings applied after sleep and reconnects.
+    </p>
+    <p>
+      Clutch is an independent project, not affiliated with or endorsed by Logitech.
     </p>
   </description>
   <launchable type="desktop-id">io.github.DavyA.Clutch.desktop</launchable>
@@ -55,6 +58,7 @@
     <keyword>mouse</keyword>
     <keyword>keyboard</keyword>
     <keyword>gestures</keyword>
+    <keyword>logitech</keyword>
   </keywords>
   <releases>
     <release version="0.1.0" date="2026-12-04">

@@ -2,7 +2,7 @@
 pkgname=clutch-hid
 pkgver=0.1.0
 pkgrel=1
-pkgdesc='Configure HID++ wireless mice and keyboards: gestures, smooth swipe, remapping, SmartShift'
+pkgdesc='Configure Logitech HID++ mice and keyboards: gestures, smooth swipe, remapping, SmartShift'
 arch=('x86_64' 'aarch64')
 url='https://github.com/DavyA/clutch'
 license=('GPL-3.0-or-later')

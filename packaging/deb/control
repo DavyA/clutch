@@ -8,7 +8,7 @@ Recommends: bluez, libnotify-bin, pkexec | policykit-1
 Section: utils
 Priority: optional
 Homepage: https://github.com/DavyA/clutch
-Description: Configure HID++ wireless mice and keyboards
+Description: Configure Logitech HID++ mice and keyboards
  Clutch configures HID++ mice and keyboards (MX Master, MX Anywhere, MX Keys
  and more) over Bolt and Unifying receivers, Bluetooth and USB: gestures and a
  trackpad-like smooth swipe, button remapping with per-app profiles, DPI,
